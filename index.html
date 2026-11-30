@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew & Bean Coffee</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:#120e0b;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;background:#120e0b}
+.logo{color:#d9a56c;font-size:23px;font-weight:bold;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin-left:12px}
+.hero{min-height:90vh;display:flex;align-items:center;padding:50px 8%;background:linear-gradient(90deg,#120e0b 10%,#120e0b99 55%,transparent),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85') center/cover}
+.content{max-width:600px;animation:appear 1.5s ease}
+.tag{color:#d9a56c;letter-spacing:4px;margin:20px 0}
+h1{font-size:clamp(45px,9vw,78px);line-height:1.1;margin-bottom:20px}
+h1 span{color:#d9a56c}
+p{color:#ddd;line-height:1.8;margin-bottom:25px}
+.btn{display:inline-block;text-decoration:none;padding:15px 28px;background:#c58c56;color:#120e0b;font-weight:bold;border-radius:30px;transition:.3s}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 25px #c58c5670}
+section{padding:80px 8%}
+.title{text-align:center;font-size:38px;margin-bottom:40px}
+.title span{color:#d9a56c}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.card{background:#211813;border:1px solid #39271d;border-radius:18px;overflow:hidden;transition:.4s}
+.card:hover{transform:translateY(-10px);border-color:#d9a56c}
+.card img{width:100%;height:230px;object-fit:cover}
+.card h3{padding:18px 18px 8px}
+.card p{padding:0 18px 20px}
+.about{text-align:center;background:#1d1510}
+.about p{max-width:650px;margin:auto}
+.contact{text-align:center}
+footer{text-align:center;padding:25px;color:#aaa;background:#0b0806}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.coffee{font-size:55px;position:relative;display:inline-block}
+.steam{position:absolute;top:-25px;left:15px;opacity:0;animation:steam 2s infinite;color:white}
+.steam:nth-child(2){left:30px;animation-delay:.7s}
+.steam:nth-child(3){left:45px;animation-delay:1.3s}
+@keyframes steam{0%{transform:translateY(15px);opacity:0}50%{opacity:.7}100%{transform:translateY(-20px);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){header{flex-direction:column;gap:18px}nav a{margin:0 7px;font-size:14px}.hero{min-height:80vh;background-position:60% center}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BREW & BEAN</div>
+<nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero" id="home">
+<div class="content">
+<div class="coffee">☕<span class="steam">~</span><span class="steam">~</span><span class="steam">~</span></div>
+<div class="tag">FRESHLY BREWED</div>
+<h1>Awaken Your<br><span>Senses.</span></h1>
+<p>Every cup tells a story. Discover the rich aromas, bold flavors and warmth of handcrafted coffee.</p>
+<a href="#menu" class="btn">Explore Our Menu</a>
+</div>
+</section>
+
+<section id="menu">
+<h2 class="title">Our <span>Menu</span></h2>
+<div class="menu">
+<div class="card reveal">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80">
+<h3>Cappuccino</h3><p>Rich espresso with creamy milk foam.</p>
+</div>
+<div class="card reveal">
+<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80">
+<h3>Cold Coffee</h3><p>Chilled coffee for refreshing moments.</p>
+</div>
+<div class="card reveal">
+<img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80">
+<h3>Espresso</h3><p>Strong, bold and full of character.</p>
+</div>
+<div class="card reveal">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80">
+<h3>Chocolate Cake</h3><p>A delicious treat to complement your coffee.</p>
+</div>
+</div>
+</section>
+
+<section class="about reveal" id="about">
+<h2 class="title">Our <span>Story</span></h2>
+<p>Welcome to Brew & Bean, where coffee meets comfort. We believe every cup deserves quality beans, passion and a little magic. Come for the coffee, stay for the moments.</p>
+</section>
+
+<section class="contact reveal" id="contact">
+<h2 class="title">Let's <span>Connect</span></h2>
+<p>Have a coffee with us!</p>
+<a class="btn" href="https://wa.me/919876543210">Order on WhatsApp</a>
+</section>
+
+<footer>© 2026 Brew & Bean | Made with ☕</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('show')}
+});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
