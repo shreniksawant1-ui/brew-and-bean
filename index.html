@@ -102,5 +102,44 @@ if(entry.isIntersecting){entry.target.classList.add('show')}
 },{threshold:0.15});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
+
+<style>
+.floating-coffee {
+  position: fixed;
+  bottom: -60px;
+  z-index: 9999;
+  font-size: 28px;
+  pointer-events: none;
+  animation: coffeeFloat 8s linear forwards;
+}
+
+@keyframes coffeeFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+
+<script>
+function createCoffee() {
+  const coffee = document.createElement("div");
+  coffee.className = "floating-coffee";
+  coffee.innerHTML = "☕";
+  coffee.style.left = Math.random() * 95 + "vw";
+  document.body.appendChild(coffee);
+
+  setTimeout(() => coffee.remove(), 8000);
+}
+
+setInterval(createCoffee, 1800);
+</script>
 </body>
 </html>
