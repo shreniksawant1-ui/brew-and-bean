@@ -141,5 +141,46 @@ function createCoffee() {
 
 setInterval(createCoffee, 1800);
 </script>
+
+<style>
+#threeDCup {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  z-index: 9998;
+  font-size: 85px;
+  cursor: pointer;
+  filter: drop-shadow(0 15px 18px rgba(217,154,86,.4));
+  animation: cupFloat 3s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes cupFloat {
+  0%,100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+</style>
+
+<script>
+const cup3D = document.createElement("div");
+cup3D.id = "threeDCup";
+cup3D.innerHTML = "☕";
+document.body.appendChild(cup3D);
+
+document.addEventListener("touchmove", e => {
+  const t = e.touches[0];
+  cup3D.style.transform =
+    `rotateY(${(t.clientX/window.innerWidth)*40-20}deg)
+     rotateX(${(t.clientY/window.innerHeight)*-40+20}deg)`;
+}, {passive:true});
+
+document.addEventListener("touchend", () => {
+  cup3D.style.transform = "";
+});
+</script>
 </body>
 </html>
